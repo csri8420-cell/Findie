@@ -1,0 +1,6 @@
+{
+  "name": "FindIE – Created by Goshikonda Sri Charan | Lost and Found Platform",
+  "description": "FindIE is a Lost and Found platform created by Goshikonda Sri Charan to help people report and recover lost belongings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

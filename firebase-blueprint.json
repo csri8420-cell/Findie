@@ -1,0 +1,386 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private profile for an authenticated FindIE user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "departmentOrDorm": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "LostFoundItem": {
+      "title": "LostFoundItem",
+      "description": "Publicly searchable lost or found item report without sensitive PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["lost", "found"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Electronics",
+            "ID & Cards",
+            "Keys & Fobs",
+            "Bags & Backpacks",
+            "Books & Notes",
+            "Clothing & Apparel",
+            "Accessories & Jewelry",
+            "Water Bottles",
+            "Sports & Gear",
+            "Other"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "campusZone": {
+          "type": "string",
+          "enum": [
+            "Central Quad",
+            "North Campus",
+            "South Campus",
+            "Dormitories",
+            "Sports Complex",
+            "Off-Campus Nearby"
+          ]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 250000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "claimed", "returned"]
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "departmentOrDorm": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "currentHoldingLocation": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "verificationQuestion": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "rewardBounty": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "type",
+        "title",
+        "category",
+        "description",
+        "date",
+        "location",
+        "campusZone",
+        "imageUrl",
+        "status",
+        "reporterName",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ItemPrivateContact": {
+      "title": "ItemPrivateContact",
+      "description": "Isolated PII contact details for an item report, accessible only by the report owner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 150
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "preferredContact": {
+          "type": "string",
+          "enum": ["email", "phone", "any"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "email", "preferredContact", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time notification sent to an item reporter when their item is found, matched, claimed, or messaged.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "type": {
+          "type": "string",
+          "enum": ["potential_match", "item_found_alert", "claim_received", "message_received", "status_update"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "relatedItemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchScore": {
+          "type": "number"
+        },
+        "holdingLocation": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "senderContactNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "recipientId",
+        "senderId",
+        "senderName",
+        "type",
+        "title",
+        "message",
+        "itemId",
+        "read",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClaimRequest": {
+      "title": "ClaimRequest",
+      "description": "Verification claim submitted by a student to recover a found item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemOwnerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "claimantContact": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 150
+        },
+        "proofDetails": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "declined"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "itemId",
+        "itemOwnerId",
+        "claimantId",
+        "claimantName",
+        "claimantContact",
+        "proofDetails",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents keyed by Firebase Auth UID."
+    },
+    "/items/{itemId}": {
+      "schema": { "$ref": "#/entities/LostFoundItem" },
+      "description": "Publicly searchable lost and found item reports."
+    },
+    "/items/{itemId}/private/contact": {
+      "schema": { "$ref": "#/entities/ItemPrivateContact" },
+      "description": "Isolated private contact info for each report, readable only by the owner."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Real-time notifications addressed to specific item owners."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ClaimRequest" },
+      "description": "Ownership verification claims submitted for found items."
+    }
+  }
+}
